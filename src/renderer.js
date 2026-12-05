@@ -23,7 +23,7 @@ async function loadInfo() {
 function showPage(name) {
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === name));
   document.querySelectorAll(".nav").forEach(b => b.classList.toggle("active", b.dataset.page === name));
-  const titles = { dashboard: "Dashboard", gaming: "Gaming profile", system: "System tools" };
+  const titles = currentLang === "tr" ? { dashboard: "Genel Bakış", gaming: "Oyun Profili", system: "Sistem Araçları" } : { dashboard: "Dashboard", gaming: "Gaming profile", system: "System tools" };
   $("page-title").textContent = titles[name] || "Dashboard";
 }
 
@@ -51,3 +51,109 @@ document.querySelectorAll("[data-tool]").forEach(button => {
 });
 $("refresh").addEventListener("click", () => { loadInfo(); toast("System snapshot refreshed."); });
 loadInfo();
+
+let currentLang = "tr";
+const translations = {
+  tr: {
+    ".nav-label":"ÇALIŞMA ALANI",
+    ".nav[data-page='dashboard'] span":"Genel Bakış",
+    ".nav[data-page='gaming'] span":"Oyun Profili",
+    ".nav[data-page='system'] span":"Sistem Araçları",
+    ".sidebar-bottom":"● GÜVENLİ MOD AKTİF",
+    ".topbar .eyebrow":"PERFORMANS KONTROL MERKEZİ",
+    "#dashboard .hero .eyebrow":"KONTROL MERKEZİNE HOŞ GELDİN",
+    "#dashboard .hero h2":"Her kare<br><em>önemli.</em>",
+    "#dashboard .hero p":"Güvenli Windows araçları ve oyun ayarları tek panelde.",
+    "#dashboard [data-goto]":"Oyun profiline git →",
+    "#dashboard .section-head h3":"Sistem özeti",
+    "#dashboard #refresh":"↻ Yenile",
+    "#dashboard .stat:nth-child(1) span":"İŞLEMCİ",
+    "#dashboard .stat:nth-child(2) span":"TOPLAM BELLEK",
+    "#dashboard .stat:nth-child(3) span":"WINDOWS SÜRÜMÜ",
+    "#dashboard .stat:nth-child(4) span":"ÇALIŞMA SÜRESİ",
+    "#dashboard .section-head:nth-of-type(2) h3":"Hızlı araçlar",
+    "#dashboard .action-card:nth-child(1) b":"Görev Yöneticisi",
+    "#dashboard .action-card:nth-child(1) small":"Uygulamaları ve kaynakları görüntüle",
+    "#dashboard .action-card:nth-child(2) b":"Oyun Modu",
+    "#dashboard .action-card:nth-child(2) small":"Windows oyun ayarlarını aç",
+    "#dashboard .action-card:nth-child(3) b":"Başlangıç Uygulamaları",
+    "#dashboard .action-card:nth-child(3) small":"Oturum açılışında çalışanları incele",
+    "#dashboard .action-card:nth-child(4) b":"Grafik Tercihleri",
+    "#dashboard .action-card:nth-child(4) small":"GPU tercihlerini aç",
+    "#dashboard .notice":"ⓘ OLL.FX şu anda sistem bilgilerini okur ve resmî Windows ayarlarını açar. Kayıt defterini, güvenliği veya sistem dosyalarını gizlice değiştirmez.",
+    "#gaming .panel-intro .eyebrow":"OYUN PERFORMANSI",
+    "#gaming .panel-intro h2":"Fortnite profili.",
+    "#gaming .panel-intro p":"Windows'un yerleşik oyun ve grafik ayarlarını kontrol et. Her değişikliği Windows içinde kendin onaylarsın.",
+    "#gaming .check-row:nth-child(1) b":"Windows Oyun Modu",
+    "#gaming .check-row:nth-child(2) b":"Grafik tercihi",
+    "#gaming .check-row:nth-child(3) b":"Başlangıç uygulamaları",
+    "#gaming .check-row:nth-child(4) b":"Arka plan etkinliği",
+    "#gaming .notice":"FPS artışı donanımına, oyunun sürümüne ve grafik ayarlarına bağlıdır. Hiçbir ayar sabit FPS veya sıfır gecikme garantisi vermez.",
+    "#system .panel-intro .eyebrow":"WINDOWS ARAÇLARI",
+    "#system .panel-intro h2":"Sistemin, kontrol sende.",
+    "#system .panel-intro p":"Resmî Windows araçlarına güvenli kısayollar.",
+    "#system .rollback h3":"Geri alma odaklı tasarım",
+    "#system .rollback p":"Bu sürüm sistem ayarlarını otomatik değiştirmez. Gelecek sürümlerde her değişiklik öncesi yedek ve geri alma adımı eklenecek.",
+    "footer":"OLL.FX BEST TWEAKS <span>PERFORMANS İÇİN TASARLANDI · SAHTE FPS VAADİ YOK</span>"
+  },
+  en: {
+    ".nav-label":"WORKSPACE",
+    ".nav[data-page='dashboard'] span":"Dashboard",
+    ".nav[data-page='gaming'] span":"Gaming profile",
+    ".nav[data-page='system'] span":"System tools",
+    ".sidebar-bottom":"● SAFE MODE ACTIVE",
+    ".topbar .eyebrow":"PERFORMANCE CONTROL CENTER",
+    "#dashboard .hero .eyebrow":"WELCOME TO YOUR CONTROL CENTER",
+    "#dashboard .hero h2":"Make every frame<br><em>count.</em>",
+    "#dashboard .hero p":"Safe Windows utilities and gaming controls in one place.",
+    "#dashboard [data-goto]":"Gaming profile →",
+    "#dashboard .section-head h3":"System snapshot",
+    "#dashboard #refresh":"↻ Refresh",
+    "#dashboard .stat:nth-child(1) span":"PROCESSOR",
+    "#dashboard .stat:nth-child(2) span":"INSTALLED MEMORY",
+    "#dashboard .stat:nth-child(3) span":"WINDOWS VERSION",
+    "#dashboard .stat:nth-child(4) span":"UPTIME",
+    "#dashboard .section-head:nth-of-type(2) h3":"Quick actions",
+    "#dashboard .action-card:nth-child(1) b":"Task Manager",
+    "#dashboard .action-card:nth-child(1) small":"View apps and resource usage",
+    "#dashboard .action-card:nth-child(2) b":"Game Mode",
+    "#dashboard .action-card:nth-child(2) small":"Open Windows gaming settings",
+    "#dashboard .action-card:nth-child(3) b":"Startup Apps",
+    "#dashboard .action-card:nth-child(3) small":"Review apps at sign-in",
+    "#dashboard .action-card:nth-child(4) b":"Graphics",
+    "#dashboard .action-card:nth-child(4) small":"Open graphics preferences",
+    "#dashboard .notice":"ⓘ OLL.FX reads system information and opens official Windows settings. It does not silently modify the registry, security settings or system files.",
+    "#gaming .panel-intro .eyebrow":"GAMING OPTIMIZATION",
+    "#gaming .panel-intro h2":"Fortnite ready.",
+    "#gaming .panel-intro p":"Review built-in Windows gaming and graphics settings. You approve every change inside Windows.",
+    "#gaming .check-row:nth-child(1) b":"Windows Game Mode",
+    "#gaming .check-row:nth-child(2) b":"Graphics preference",
+    "#gaming .check-row:nth-child(3) b":"Startup apps",
+    "#gaming .check-row:nth-child(4) b":"Background activity",
+    "#gaming .notice":"FPS depends on your hardware, game version and graphics settings. No setting guarantees fixed FPS or zero latency.",
+    "#system .panel-intro .eyebrow":"WINDOWS UTILITIES",
+    "#system .panel-intro h2":"Your system. Your control.",
+    "#system .panel-intro p":"Safe shortcuts to official Windows tools.",
+    "#system .rollback h3":"Rollback-first design",
+    "#system .rollback p":"This version does not automatically change system settings. Future releases will add backup and restore steps before changes.",
+    "footer":"OLL.FX BEST TWEAKS <span>ENGINEERED FOR CONTROL · NO FAKE FPS CLAIMS</span>"
+  }
+};
+function applyLanguage() {
+  const dict = translations[currentLang];
+  for (const [selector, value] of Object.entries(dict)) {
+    const el = document.querySelector(selector);
+    if (el) el.innerHTML = value;
+  }
+  const toggle = $("language-toggle");
+  if (toggle) toggle.textContent = currentLang === "tr" ? "EN" : "TR";
+  const active = document.querySelector(".nav.active");
+  if (active) $("page-title").textContent = currentLang === "tr"
+    ? ({dashboard:"Genel Bakış",gaming:"Oyun Profili",system:"Sistem Araçları"}[active.dataset.page])
+    : ({dashboard:"Dashboard",gaming:"Gaming profile",system:"System tools"}[active.dataset.page]);
+}
+$("language-toggle").addEventListener("click", () => {
+  currentLang = currentLang === "tr" ? "en" : "tr";
+  applyLanguage();
+});
+applyLanguage();
