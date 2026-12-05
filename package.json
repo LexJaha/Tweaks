@@ -1,11 +1,11 @@
 {
   "name": "oll-fx-best-tweaks",
-  "version": "1.0.0",
-  "description": "A safe Windows performance companion",
+  "version": "50.0.0",
+  "description": "OLL.FX Best Tweaks V50 — bilingual Windows gaming control center",
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^38.0.0",
@@ -14,9 +14,24 @@
   "build": {
     "appId": "com.lexjaha.ollfx",
     "productName": "OLL.FX Best Tweaks",
-    "directories": { "output": "release" },
-    "files": ["src/**/*", "package.json"],
-    "win": { "target": ["nsis"], "artifactName": "OLL.FX-Best-Tweaks-Setup-${version}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "OLL.FX-Best-Tweaks-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "publish": null
   }
 }
