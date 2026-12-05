@@ -1,7 +1,7 @@
 {
   "name": "oll-fx-best-tweaks",
-  "version": "50.0.0",
-  "description": "OLL.FX Best Tweaks V50 — bilingual Windows gaming control center",
+  "version": "100.0.0",
+  "description": "OLL.FX Best Tweaks V100 — bilingual Windows gaming control center",
   "main": "src/main.cjs",
   "scripts": {
     "start": "electron .",
