@@ -1,34 +1,46 @@
 # OLL.FX Best Tweaks
 
-A Windows desktop performance companion built with Electron.
+**Performance, under control.**
 
-## Current version: 1.0.0
+OLL.FX is a Windows performance companion focused on transparency, user consent and reversible changes.
 
-### Included
-- Dark, responsive dashboard
-- Read-only system snapshot (CPU model, logical cores, RAM, Windows release, uptime)
-- Quick links to official Windows Game Mode, Graphics, Startup Apps and Windows Update settings
-- Task Manager shortcut
-- Safe-by-default: no silent registry edits, security changes, service disabling, or file deletion
+## Project areas
+- `site/` — responsive product website, deployed through GitHub Pages.
+- `src/` — Electron desktop application.
+- `package.json` — Windows installer build configuration.
+- `.github/workflows/pages.yml` — automatic GitHub Pages deployment.
+- `.github/workflows/build-windows.yml` — Windows EXE installer build.
 
-## Run locally
-1. Install Node.js LTS.
-2. In this repository folder run `npm install`.
-3. Run `npm start`.
+## Website
+After the Pages workflow completes, the site is available at:
 
-## Build Windows installer
-On a Windows computer, run:
+https://lexjaha.github.io/Tweaks/
+
+If Pages is not enabled automatically, open **Repository → Settings → Pages → Build and deployment → GitHub Actions**.
+
+## Run the desktop app
+Install Node.js LTS, then run:
+
+```bash
+npm install
+npm start
+```
+
+## Build a Windows installer
+On Windows:
 
 ```bash
 npm install
 npm run dist
 ```
 
-The installer will be written to `release/`.
+The installer is generated in `release/`.
 
-## Roadmap
-- Add measured, opt-in optimizations with a preview of each change.
-- Add a restore point / per-setting backup workflow before applying changes.
-- Add a Fortnite profile with clear explanations and no guaranteed-FPS claims.
+## Safety principles
+- No silent registry modifications.
+- No disabling Windows security features or essential services.
+- Every future optimization must explain its effect and risk.
+- Backups and rollback must be implemented before automated system changes.
+- No fixed FPS or zero-latency guarantees.
 
-This application does not promise a fixed FPS increase. Results depend on hardware, drivers, game version and settings.
+The project is under active development. The website is a project showcase, not a claim that the installer is already released.
