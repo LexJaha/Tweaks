@@ -1,12 +1,1 @@
-const menu = document.getElementById("menu");
-const nav = document.getElementById("nav");
-menu.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "✕" : "☰";
-});
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menu.setAttribute("aria-expanded", "false");
-  menu.textContent = "☰";
-}));
+const langBtn=document.getElementById("lang");let lang=localStorage.getItem("ollfx-lang")||"tr";function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-tr][data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});langBtn.textContent=lang==="tr"?"EN":"TR";}langBtn.addEventListener("click",()=>{lang=lang==="tr"?"en":"tr";localStorage.setItem("ollfx-lang",lang);applyLang()});const menu=document.getElementById("menu"),nav=document.querySelector("nav");menu.addEventListener("click",()=>nav.classList.toggle("open"));nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));applyLang();
