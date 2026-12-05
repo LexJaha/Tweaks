@@ -1,0 +1,22 @@
+{
+  "name": "oll-fx-best-tweaks",
+  "version": "1.0.0",
+  "description": "A safe Windows performance companion",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.lexjaha.ollfx",
+    "productName": "OLL.FX Best Tweaks",
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["nsis"], "artifactName": "OLL.FX-Best-Tweaks-Setup-${version}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true }
+  }
+}
