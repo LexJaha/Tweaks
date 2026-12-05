@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLL.FX Best Tweaks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">O</div><div><b>OLL.FX</b><small>BEST TWEAKS</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="gaming">⌁ <span>Gaming profile</span></button>
+      <button class="nav" data-page="system">◈ <span>System tools</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> SAFE MODE ACTIVE <small>v1.0.0 • Windows</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">PERFORMANCE CONTROL CENTER</span><h1 id="page-title">Dashboard</h1></div><div class="top-right"><span class="pill"><i></i> SYSTEM ONLINE</span><div class="avatar">LX</div></div></header>
+      <section id="dashboard" class="page active">
+        <div class="hero"><div><div class="eyebrow">WELCOME TO YOUR CONTROL CENTER</div><h2>Make every frame<br><em>count.</em></h2><p>Güvenli Windows araçları ve oyun ayarları tek panelde.</p><button class="primary" data-goto="gaming">Gaming profile <b>→</b></button></div><div class="hero-orb"><div class="orb-core">OLL<span>.</span>FX</div></div><div class="hero-tag">BUILT FOR PERFORMANCE <b>01 / 04</b></div></div>
+        <div class="section-head"><div><span class="eyebrow">LIVE OVERVIEW</span><h3>System snapshot</h3></div><button class="subtle" id="refresh">↻ Refresh</button></div>
+        <div class="stats">
+          <article class="stat"><span>PROCESSOR</span><strong id="cpu-name">Reading...</strong><small id="cpu-meta">CPU model</small></article>
+          <article class="stat"><span>INSTALLED MEMORY</span><strong id="ram-total">-- GB</strong><small id="ram-free">Available: -- GB</small></article>
+          <article class="stat"><span>WINDOWS VERSION</span><strong id="os-version">--</strong><small id="os-arch">Architecture</small></article>
+          <article class="stat"><span>UPTIME</span><strong id="uptime">-- h</strong><small>Since last boot</small></article>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">QUICK ACTIONS</span><h3>Tools at a glance</h3></div></div>
+        <div class="action-grid">
+          <button class="action-card" data-tool="taskmgr"><span class="action-icon">▤</span><b>Task Manager</b><small>View apps and resource usage</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-setting="ms-settings:gaming-gamemode"><span class="action-icon">◉</span><b>Game Mode</b><small>Open Windows gaming settings</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-setting="ms-settings:startupapps"><span class="action-icon">⇥</span><b>Startup Apps</b><small>Review apps at sign-in</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-setting="ms-settings:display-advancedgraphics"><span class="action-icon">▧</span><b>Graphics</b><small>Open graphics preferences</small><span class="arrow">↗</span></button>
+        </div>
+        <p class="notice">ⓘ OLL.FX currently reads system information and opens official Windows settings. It does not silently change registry, security, or system files.</p>
+      </section>
+      <section id="gaming" class="page">
+        <div class="panel-intro"><span class="eyebrow">GAMING OPTIMIZATION</span><h2>Fortnite ready.</h2><p>Windows'un yerleşik oyun ve grafik ayarlarını kontrol et. Her değişikliği Windows içinde kendin onaylarsın.</p></div>
+        <div class="checklist">
+          <div class="check-row"><div class="check-icon">01</div><div><b>Windows Game Mode</b><small>Oyun sırasında sistem kaynaklarının yönetimini iyileştirebilir.</small></div><button class="outline" data-setting="ms-settings:gaming-gamemode">Open settings ↗</button></div>
+          <div class="check-row"><div class="check-icon">02</div><div><b>Graphics preference</b><small>Fortnite için yüksek performanslı GPU tercihini Windows Graphics settings içinden seç.</small></div><button class="outline" data-setting="ms-settings:display-advancedgraphics">Open settings ↗</button></div>
+          <div class="check-row"><div class="check-icon">03</div><div><b>Startup apps</b><small>Tanımadığın sistem süreçlerini kapatma; kullanmadığın başlangıç uygulamalarını incele.</small></div><button class="outline" data-setting="ms-settings:startupapps">Review apps ↗</button></div>
+          <div class="check-row"><div class="check-icon">04</div><div><b>Background activity</b><small>Oyun öncesi gereksiz uygulamaları kapatmadan önce kaydettiğinden emin ol.</small></div><button class="outline" data-tool="taskmgr">Task Manager ↗</button></div>
+        </div>
+        <p class="notice">FPS artışı donanımına, oyunun sürümüne ve grafik ayarlarına bağlıdır. Hiçbir ayar sabit FPS veya sıfır input lag garantisi vermez.</p>
+      </section>
+      <section id="system" class="page">
+        <div class="panel-intro"><span class="eyebrow">WINDOWS UTILITIES</span><h2>Your system. Your control.</h2><p>Resmî Windows araçlarına güvenli kısayollar.</p></div>
+        <div class="action-grid system-grid">
+          <button class="action-card" data-tool="taskmgr"><span class="action-icon">▤</span><b>Task Manager</b><small>Process and performance monitor</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-setting="ms-settings:windowsupdate"><span class="action-icon">⟳</span><b>Windows Update</b><small>Check system updates</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-setting="ms-settings:startupapps"><span class="action-icon">⇥</span><b>Startup Apps</b><small>Manage sign-in apps</small><span class="arrow">↗</span></button>
+          <button class="action-card" data-tool="settings"><span class="action-icon">⚙</span><b>Windows Settings</b><small>Open system settings</small><span class="arrow">↗</span></button>
+        </div>
+        <div class="rollback"><div><span class="eyebrow">CHANGE SAFETY</span><h3>Rollback-first design</h3><p>Bu ilk sürüm sistem ayarlarını otomatik değiştirmez. Sonraki sürümlerde her değişiklik öncesi yedek ve geri alma adımı eklenecek.</p></div><div class="shield">✓</div></div>
+      </section>
+      <footer>OLL.FX BEST TWEAKS <span>ENGINEERED FOR CONTROL · NOT MAGIC FPS CLAIMS</span></footer>
+    </main>
+    <div id="toast" role="status"></div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
