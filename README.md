@@ -1,47 +1,63 @@
-# OLL.FX Best Tweaks — V50
+# OLL.FX Best Tweaks — V100
 
-**Your system. Your rules. Your control.**
+**Play smarter. Stay sharp. Take control.**
 
-OLL.FX is a bilingual (Turkish/English) Windows gaming control center. V50 is the target product scope, not a claim that all 50 features are already shipped.
+OLL.FX is a Windows gaming control-center project with a Turkish/English interface. V100 is the product roadmap target and application version label; it does **not** mean all 100 roadmap capabilities are already implemented.
+
+## Project links
+- Website: https://lexjaha.github.io/Tweaks/
+- Source: https://github.com/LexJaha/Tweaks
+- Windows installer builds: https://github.com/LexJaha/Tweaks/actions
 
 ## Project layout
-- `index.html`, `style.css`, `script.js` — GitHub Pages root website.
-- `site/` — source copy of the product website.
-- `src/` — Electron desktop application.
-- `.github/workflows/build-windows.yml` — Windows installer workflow.
+- `index.html`, `style.css`, `script.js`: root copy of the animated landing page.
+- `site/`: GitHub Pages website source (deployed from this folder).
+- `src/`: Electron desktop app.
+- `.github/workflows/pages.yml`: GitHub Pages deployment.
+- `.github/workflows/build-windows.yml`: Windows NSIS installer build.
 
-## Website
-https://lexjaha.github.io/Tweaks/
-
-The site is published from the repository root so GitHub Pages can resolve its entry point and assets consistently.
-
-## Desktop app
+## Run the desktop app
 ```bash
 npm install
 npm start
 ```
 
-Build a Windows installer:
+## Build a Windows installer
 ```bash
 npm install
 npm run dist
-``
+```
 
-The build uses `--publish never`; it does not require a GitHub personal access token. The installer is uploaded as a GitHub Actions artifact.
+The GitHub Actions workflow builds on Windows and uploads the installer as an artifact. The build uses `--publish never`; it does not need a GitHub personal access token.
 
-## V50 scope (50 planned capabilities)
-1 Dashboard; 2 Turkish UI; 3 English UI; 4 language switcher; 5 dark theme; 6 light theme; 7 responsive layout; 8 version details; 9 notifications; 10 activity log.
-11 CPU detection; 12 GPU detection; 13 RAM monitor; 14 storage overview; 15 Windows version detection; 16 architecture detection; 17 temperature view (hardware-dependent); 18 startup apps; 19 background processes; 20 hardware report.
-21 Fortnite profile; 22 universal game profile; 23 Game Mode shortcut; 24 GPU preference shortcut; 25 startup review guide; 26 overlay checklist; 27 network diagnostics; 28 latency measurement guide; 29 FPS session log; 30 profile export.
-31 change preview; 32 confirmation screen; 33 backup manager; 34 rollback center; 35 restore history; 36 restore-point guide; 37 risk labels; 38 admin permission checks; 39 safe defaults; 40 safety audit.
-41 update checker; 42 release notes; 43 diagnostics export; 44 offline mode; 45 shortcut center; 46 user profile; 47 multiple game profiles; 48 customizable dashboard; 49 performance comparison; 50 V50 release validation.
+## V100 roadmap
+The 100 planned items are grouped into ten areas:
+1. Core experience (01–10)
+2. System intelligence (11–20)
+3. Gaming lab (21–30)
+4. Restore and safety (31–40)
+5. Personal workspace (41–50)
+6. Advanced monitoring (51–60)
+7. Game experience (61–70)
+8. Automation control (71–80)
+9. Quality and accessibility (81–90)
+10. V100 release validation (91–100)
 
-## Safety
+The website lists the individual roadmap items in Turkish and English. Roadmap entries are planned capabilities, not a statement that they are already shipped.
+
+## Current desktop capabilities
+- Reads CPU model, logical core count, RAM totals/available memory, Windows release, architecture and uptime.
+- Opens selected official Windows settings pages.
+- Opens Task Manager.
+- Provides dashboard, gaming profile and Windows utilities pages.
+- Turkish/English desktop interface.
+
+## Safety commitments
 - No silent registry edits.
-- No disabling Defender, firewall, or essential Windows services.
-- Explain impact and risk before any future system change.
-- Backup and rollback must be tested before automated changes are enabled.
-- No guaranteed FPS gains or "zero input lag" claims.
-- Hardware temperature support depends on available sensors and drivers.
+- No disabling Microsoft Defender, firewall, or essential Windows services.
+- No unverified optimization commands.
+- Any future system-changing action must show its effect, request approval, and provide a tested rollback path.
+- No guaranteed FPS or "zero input lag" claims.
+- Sensor and temperature readings depend on hardware and driver support.
 
-V50 is a roadmap target. Features are marked complete only after implementation and testing.
+OLL.FX is an independent project and is not affiliated with Epic Games or Microsoft.
